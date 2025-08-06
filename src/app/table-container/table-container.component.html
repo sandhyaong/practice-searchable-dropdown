@@ -1,0 +1,13 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-2">
+      <app-side-filter
+        (outData)="getFilteredData($event)"
+        [mockJson]="mockJson"
+      ></app-side-filter>
+    </div>
+    <div class="col-md-10">
+      <app-table [mockJson]="filterData"></app-table>
+    </div>
+  </div>
+</div>

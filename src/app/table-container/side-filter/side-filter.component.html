@@ -1,0 +1,29 @@
+<div class="container-fluid">
+  <div class="row header h6 p-4">Apply Filter</div>
+  <div class="row filterContainer">
+    <mat-accordion>
+      <mat-expansion-panel *ngFor="let fields of availableKeys">
+        <mat-expansion-panel-header>
+          <div class="fild_label">
+            {{ fields.value }}
+          </div>
+        </mat-expansion-panel-header>
+        <div><input type="text" /></div>
+        <div class="field-options-container px-2">
+          <div
+            class="px-1 pt-2"
+            *ngFor="let options of getFieldDetails(fields.key); let i = index"
+          >
+            <ng-container *ngIf="i < 10; else showTextOnly"
+              ><mat-checkbox (change)="onCheck($event, options, fields.key)">
+                {{ options }}</mat-checkbox
+              ></ng-container
+            >
+            <ng-template #showTextOnly> {{ options }}</ng-template>
+          </div>
+        </div>
+      </mat-expansion-panel>
+    </mat-accordion>
+  </div>
+  <div class="row footerContainer"></div>
+</div>
